@@ -111,6 +111,9 @@ button:focus-visible,input:focus-visible{outline:5px solid #fff;outline-offset:3
 .regl>div{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}.regl section{background:var(--crema);color:var(--noche);border-radius:44px;padding:34px 20px}
 .regl section p{font-size:38px;font-weight:700}.regl strong{display:block;font:800 150px/1.1 Fr,serif;color:#d92e3a}
 .regl h2{font:800 58px/1.2 Fr,serif}.regl section{padding:26px 20px}
+/* celulares chicos: que el botón de confirmar entre sin deslizar */
+#medio button b{flex:none}
+@media(max-height:720px){#cel{padding:10px 12px;gap:8px}#medio{gap:8px}#medio p{font-size:18px}#medio .c{font-size:16px}#medio button{min-height:54px;font-size:16px;padding:5px 14px}#medio button b{font-size:26px}#medio button.conf-b{min-height:58px;font-size:20px}#con{font-size:13px}}
 </style></head><body>
 <div id="esc"><svg id="cielo" viewBox="0 0 1920 1080" aria-hidden="true"></svg><div id="app"></div></div>
 <div id="cel" hidden><header><div><h1></h1><h2></h2></div><div class="seg"></div></header><div id="medio"></div><div id="con" role="status"></div></div>
@@ -2432,40 +2435,52 @@ const TOTAL = 20;
 const NIVELES = [{desde:1,puntos:100,nombre:"Fáciles"},{desde:8,puntos:200,nombre:"Intermedias"},{desde:15,puntos:300,nombre:"Difíciles"}];
 const PREGUNTAS = [
  // Fáciles
- {q:"¿En qué ciudad nació Jesús?",o:["Nazaret","Belén","Jerusalén","Jericó"],c:1,b:"Mateo 2:1",d:""},
- {q:"¿Qué ave le llevó a Noé una hoja de olivo?",o:["Un cuervo","Un águila","Un gorrión","Una paloma"],c:3,b:"Génesis 8:11",d:""},
  {q:"¿Qué canción elige siempre Dante?",o:["De gloria en gloria","Al que es digno","Nada es imposible","Cantalo más fuerte"],c:2,b:"",d:"¡Siempre la misma! Nada es imposible."},
- {q:"¿Quiénes estaban en el campo cuando un ángel les anunció que había nacido Jesús?",o:["Unos pastores","Unos pescadores","Unos soldados","Los sabios de oriente"],c:0,b:"Lucas 2:8-11",d:""},
- {q:"Los sabios le regalaron a Jesús oro, incienso y…",o:["Plata","Perlas","Mirra","Aceite"],c:2,b:"Mateo 2:11",d:"La Biblia nombra tres regalos, pero no dice cuántos sabios eran."},
- {q:"¿Quién se trepó a un árbol para poder ver a Jesús?",o:["Zaqueo","Nicodemo","Bartimeo","Lázaro"],c:0,b:"Lucas 19:2-4",d:""},
- {q:"¿Cuántas piedras juntó David en el arroyo antes de enfrentar a Goliat?",o:["Una","Tres","Cinco","Siete"],c:2,b:"1 Samuel 17:40",d:"Juntó cinco y le alcanzó con una."},
- // Intermedias
- {q:"Según el Evangelio de Juan, ¿cuál fue el primer milagro de Jesús?",o:["Caminar sobre el agua","Multiplicar los panes","Calmar la tormenta","Convertir el agua en vino"],c:3,b:"Juan 2:11",d:"Fue en una boda, en Caná de Galilea."},
- {q:"¿Cómo se llaman los hermanos haitianos que se congregaban en calle Ituzaingó?",o:["Kens, Nelson y Eddy","Kens, Kelson y Eddy","Kevin, Kelson y Eddy","Kens, Kelson y Freddy"],c:1,b:"",d:"Kens, Kelson y Eddy"},
- {q:"¿A qué país escaparon José y María con el niño Jesús?",o:["Egipto","Siria","Grecia","Babilonia"],c:0,b:"Mateo 2:13-14",d:""},
- {q:"¿Qué rey se inquietó cuando los sabios preguntaron por el rey de los judíos?",o:["Nabucodonosor","Herodes","Salomón","Darío"],c:1,b:"Mateo 2:1-3",d:""},
- {q:"¿En qué año se fundó Ciudad Deseada?",o:["1992","1995","1999","1997"],c:3,b:"",d:"1997. ¡En 2027 cumplimos 30 años!"},
- {q:"¿Qué significa el nombre Emanuel?",o:["Príncipe de paz","Luz del mundo","Dios con nosotros","Dios es mi roca"],c:2,b:"Mateo 1:23",d:""},
- {q:"¿De qué trabajaba Mateo cuando Jesús lo llamó?",o:["Pescador","Cobrador de impuestos","Carpintero","Médico"],c:1,b:"Mateo 9:9 y 10:3",d:""},
- // Difíciles
+ {q:"¿Cuántos magos dice la Biblia que fueron a ver a Jesús?",o:["Tres","No dice cuántos","Dos","Doce"],c:1,b:"Mateo 2:1-11",d:"Nombra tres regalos, pero no cuántos eran. Algunas versiones dicen “sabios”."},
  {q:"¿Cuántos días llevaba Lázaro en la tumba cuando llegó Jesús?",o:["Uno","Dos","Tres","Cuatro"],c:3,b:"Juan 11:17",d:""},
+ {q:"¿Cómo se llaman los hermanos haitianos que se congregaban en calle Ituzaingó?",o:["Kens, Nelson y Eddy","Kens, Kelson y Eddy","Kevin, Kelson y Eddy","Kens, Kelson y Freddy"],c:1,b:"",d:"Kens, Kelson y Eddy"},
+ {q:"¿En qué monte enfrentó Elías a los profetas de Baal?",o:["Sinaí","Hermón","Sion","Carmelo"],c:3,b:"1 Reyes 18:20",d:""},
+ {q:"¿En qué año se fundó Ciudad Deseada?",o:["1992","1995","1999","1997"],c:3,b:"",d:"1997. ¡En 2027 cumplimos 30 años!"},
+ {q:"¿A qué iglesia del Apocalipsis le dice el Señor que es tibia?",o:["Laodicea","Éfeso","Sardis","Filadelfia"],c:0,b:"Apocalipsis 3:14-16",d:""},
+ // Intermedias
+ {q:"¿En qué isla terminó Pablo después del naufragio?",o:["Creta","Chipre","Malta","Patmos"],c:2,b:"Hechos 28:1",d:""},
+ {q:"¿Cuál fue la cuarta plaga de Egipto?",o:["Ranas","Langostas","Piojos","Moscas"],c:3,b:"Éxodo 8:20-24",d:"Algunas versiones dicen “tábanos”."},
  {q:"¿Cuál fue la primera sede de Ciudad Deseada?",o:["Necochea 2780","La Paz 99 bis","Riobamba 65 bis","Av. Ov. Lagos 5716"],c:2,b:"",d:"El recorrido: Riobamba 65 bis, Necochea 2780, La Paz 99 bis y hoy Av. Ov. Lagos 5716."},
- {q:"¿Cómo se llamaba el papá de Juan el Bautista?",o:["Simeón","Zacarías","Elí","Natanael"],c:1,b:"Lucas 1:13",d:"Se quedó mudo hasta que nació su hijo."},
+ {q:"Completá el versículo: “Aunque la higuera no florezca, ni en las vides haya…”",o:["Hojas","Frutos","Vino","Flores"],c:1,b:"Habacuc 3:17-18",d:"¡Y termina diciendo que igual se va a alegrar en el Señor!"},
+ {q:"¿Cuántos años tenía Josías cuando empezó a reinar?",o:["8","12","16","20"],c:0,b:"2 Reyes 22:1",d:""},
+ {q:"¿Qué profetisa estaba en el templo cuando presentaron al niño Jesús?",o:["Hulda","Débora","Ana","Elisabet"],c:2,b:"Lucas 2:36-38",d:""},
  {q:"¿Cuál es el nombre completo de Ciudad Deseada?",o:["Ciudad Deseada Ministerio de Fe Jesucristo Sana","Ciudad Deseada Ministerio de Gracia Jesucristo Salva","Ciudad Deseada Ministerio de Fe Jesucristo Salva","Ciudad Deseada Iglesia de Fe Jesucristo Vive"],c:2,b:"",d:"Ciudad Deseada Ministerio de Fe Jesucristo Salva"},
- {q:"¿Quién fue elegido para ocupar el lugar de Judas entre los doce?",o:["Matías","Bernabé","Silas","Timoteo"],c:0,b:"Hechos 1:26",d:""},
+ // Difíciles
  {q:"¿Qué profeta anunció que de Belén saldría el que iba a gobernar a Israel?",o:["Isaías","Jeremías","Miqueas","Malaquías"],c:2,b:"Miqueas 5:2",d:""},
+ {q:"¿Cuánto tiempo pasó desde que empezó el diluvio hasta que el arca se apoyó en los montes de Ararat?",o:["40 días","Siete semanas","Un año","Cinco meses"],c:3,b:"Génesis 7:11 y 8:3-4",d:"Los 40 días fueron los de lluvia."},
+ {q:"¿Quién fue elegido para ocupar el lugar de Judas entre los doce?",o:["Matías","Bernabé","Silas","Timoteo"],c:0,b:"Hechos 1:26",d:""},
+ {q:"¿De qué tribu de Israel era Pablo?",o:["Judá","Benjamín","Leví","Efraín"],c:1,b:"Filipenses 3:5",d:""},
+ {q:"¿Cómo se llamaba la abuela de Timoteo?",o:["Eunice","Priscila","Febe","Loida"],c:3,b:"2 Timoteo 1:5",d:"Eunice era la mamá."},
+ {q:"¿Qué significa el nombre Icabod?",o:["Hijo de mi tristeza","Sin gloria","Dios es mi ayuda","Amargura"],c:1,b:"1 Samuel 4:21",d:"Nació el día que los filisteos se llevaron el arca de Dios."},
  // De reserva
  {q:"¿Cuántos años vivió Matusalén?",o:["120","450","969","1.200"],c:2,b:"Génesis 5:27",d:""},
  {q:"¿Qué le pasó a Eutico mientras Pablo predicaba?",o:["Se durmió y se cayó por la ventana","Se puso a cantar","Se quedó ciego","Salió corriendo"],c:0,b:"Hechos 20:9-12",d:"Cayó de un tercer piso y volvió a la vida."},
+ {q:"¿Cómo se llamaba el papá de Juan el Bautista?",o:["Simeón","Zacarías","Elí","Natanael"],c:1,b:"Lucas 1:13",d:"Se quedó mudo hasta que nació su hijo."},
+ {q:"¿De qué trabajaba Mateo cuando Jesús lo llamó?",o:["Pescador","Cobrador de impuestos","Carpintero","Médico"],c:1,b:"Mateo 9:9 y 10:3",d:""},
+ {q:"¿Qué significa el nombre Emanuel?",o:["Príncipe de paz","Luz del mundo","Dios con nosotros","Dios es mi roca"],c:2,b:"Mateo 1:23",d:""},
  {q:"¿Dónde se durmió Sansón antes de que le cortaran el pelo?",o:["En una cueva","Sobre las rodillas de Dalila","En el templo","Debajo de un árbol"],c:1,b:"Jueces 16:19",d:""},
- {q:"¿Qué animal le habló a Balaam?",o:["Un león","Una serpiente","Un camello","Una burra"],c:3,b:"Números 22:28",d:""},
+ {q:"Según el Evangelio de Juan, ¿cuál fue el primer milagro de Jesús?",o:["Caminar sobre el agua","Multiplicar los panes","Calmar la tormenta","Convertir el agua en vino"],c:3,b:"Juan 2:11",d:"Fue en una boda, en Caná de Galilea."},
  {q:"¿Qué le pidió Salomón a Dios?",o:["Riquezas","Sabiduría","Una vida larga","La derrota de sus enemigos"],c:1,b:"1 Reyes 3:9-11",d:""},
+ {q:"¿Qué animal le habló a Balaam?",o:["Un león","Una serpiente","Un camello","Una burra"],c:3,b:"Números 22:28",d:""},
  {q:"¿Cuántos días y noches estuvo Jonás adentro del pez?",o:["Uno","Tres","Siete","Cuarenta"],c:1,b:"Jonás 1:17",d:""},
- {q:"¿Qué mar abrió Dios para que pasara el pueblo de Israel?",o:["El mar Muerto","El mar Rojo","El mar de Galilea","El mar Mediterráneo"],c:1,b:"Éxodo 14:21-22 y 15:4",d:""},
+ {q:"¿Qué rey se inquietó cuando los sabios preguntaron por el rey de los judíos?",o:["Nabucodonosor","Herodes","Salomón","Darío"],c:1,b:"Mateo 2:1-3",d:""},
+ {q:"¿A qué país escaparon José y María con el niño Jesús?",o:["Egipto","Siria","Grecia","Babilonia"],c:0,b:"Mateo 2:13-14",d:""},
  {q:"¿Qué reina arriesgó su vida para salvar a su pueblo?",o:["Rut","Débora","Ester","Jezabel"],c:2,b:"Ester 4:16",d:""},
+ {q:"¿Cuántas piedras juntó David en el arroyo antes de enfrentar a Goliat?",o:["Una","Tres","Cinco","Siete"],c:2,b:"1 Samuel 17:40",d:"Juntó cinco y le alcanzó con una."},
+ {q:"¿Qué mar abrió Dios para que pasara el pueblo de Israel?",o:["El mar Muerto","El mar Rojo","El mar de Galilea","El mar Mediterráneo"],c:1,b:"Éxodo 14:21-22 y 15:4",d:""},
  {q:"¿Con cuántos panes y peces dio de comer Jesús a cinco mil?",o:["5 panes y 2 peces","2 panes y 5 peces","7 panes y 3 peces","12 panes y 2 peces"],c:0,b:"Juan 6:9-10",d:""},
+ {q:"¿Quién se trepó a un árbol para poder ver a Jesús?",o:["Zaqueo","Nicodemo","Bartimeo","Lázaro"],c:0,b:"Lucas 19:2-4",d:""},
+ {q:"¿Qué ave le llevó a Noé una hoja de olivo?",o:["Un cuervo","Un águila","Un gorrión","Una paloma"],c:3,b:"Génesis 8:11",d:""},
  {q:"¿Quién negó tres veces que conocía a Jesús?",o:["Tomás","Judas","Juan","Pedro"],c:3,b:"Mateo 26:75",d:""},
  {q:"¿A dónde echaron a Daniel por orar a Dios?",o:["A un horno de fuego","A una cisterna","A una cárcel en Egipto","Al foso de los leones"],c:3,b:"Daniel 6:16",d:""},
+ {q:"Los sabios le regalaron a Jesús oro, incienso y…",o:["Plata","Perlas","Mirra","Aceite"],c:2,b:"Mateo 2:11",d:""},
+ {q:"¿Quiénes estaban en el campo cuando un ángel les anunció que había nacido Jesús?",o:["Unos pastores","Unos pescadores","Unos soldados","Los sabios de oriente"],c:0,b:"Lucas 2:8-11",d:""},
+ {q:"¿En qué ciudad nació Jesús?",o:["Nazaret","Belén","Jerusalén","Jericó"],c:1,b:"Mateo 2:1",d:""},
  {q:"¿En cuál de estas direcciones NUNCA estuvo Ciudad Deseada?",o:["Ayacucho 65 bis","Necochea 2780","La Paz 99 bis","Riobamba 65 bis"],c:0,b:"",d:"Estuvimos en Necochea 2780, La Paz 99 bis, Riobamba 65 bis y Av. Ov. Lagos 5716."},
 ];
 </script>
